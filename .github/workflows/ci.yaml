@@ -80,7 +80,7 @@ jobs:
     updatek8s:
         runs-on: ubuntu-latest
 
-        needs: [build,docker]
+        needs: [build, code-quality, docker]
 
         steps:
         - name: checkout code
