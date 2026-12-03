@@ -12,7 +12,7 @@ INFO[0000] Product Catalog gRPC server started on port: 8088
 To build the service binary, run:
 
 ```sh
-export PRODUCT_CATALOG_PORT=<any-unique-port>
+export PRODUCT_CATALOG_PORT=<any-unique-port> 
 go build -o product-catalog . 
 ```
 
