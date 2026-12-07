@@ -1,5 +1,5 @@
 grpcio-health-checking==1.60.0
-grpcio==1.60.0
+grpcio==1.66.2
 opentelemetry-distro==0.46b0
 opentelemetry-exporter-otlp-proto-grpc==1.25.0
 python-dotenv==1.0.0

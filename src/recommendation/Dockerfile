@@ -1,16 +1,11 @@
-FROM python:3.12-slim-bookworm AS base
+FROM python:3.13-slim AS base
 
-WORKDIR /usr/src/app
-
-COPY requirements.txt ./
-
-RUN pip install --upgrade pip
-RUN pip install -r requirements.txt
+WORKDIR /app
 
 COPY . .
+COPY requirements.txt ./
 
-RUN opentelemetry-bootstrap -a install 
+RUN pip install --upgrade pip "setuptools<81" wheel
+RUN pip install -r requirements.txt
 
-ENV RECOMMENDATION_PORT 1010
-
-ENTRYPOINT ["python", "recommendation_server.py"]
+RUN ["python", "recommendation_server.py"]

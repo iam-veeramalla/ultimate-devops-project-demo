@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 
 
-FROM --platform=${BUILDPLATFORM} rust:1.76 AS builder
-ARG TARGETARCH
+#FROM --platform=${BUILDPLATFORM} rust:1.76 AS builder
+FROM rust:1.76 AS builder
+ARG TARGETARCH=amd64
 ARG TARGETPLATFORM
 ARG BUILDPLATFORM
 
