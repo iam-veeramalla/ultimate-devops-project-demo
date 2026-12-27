@@ -97,5 +97,5 @@ jobs:
             git config --global user.email "rajashekar.e2017@gmail.com"
             git config --global user.name "Rajashekar"
             git add kubernetes/productcatalog/deploy.yaml
-            git commit -m "[CI]: Update product catalog image tag"
+            git commit -m "Update image tag to ${{ secrets.DOCKER_USERNAME }}/product-catalog:${{github.run_id}}"
             git push origin HEAD:main -f
