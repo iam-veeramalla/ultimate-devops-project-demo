@@ -19,7 +19,8 @@ FROM alpine:3.24.4 AS release
 
 WORKDIR /usr/src/app
 
-RUN addgroup -g 10001 app && \
+RUN apk upgrade --no-cache && \
+    addgroup -g 10001 app && \
     adduser -D -H -u 10001 -G app app
 
 COPY --from=builder /out/product-catalog ./
