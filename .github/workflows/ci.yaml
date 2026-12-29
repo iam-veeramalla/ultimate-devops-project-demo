@@ -73,3 +73,51 @@ jobs:
           format: 'table'
           severity: 'HIGH,CRITICAL'
           exit-code: '1'
+
+      - name: Save scanned Docker image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          docker save product-catalog:ci \
+            -o "$RUNNER_TEMP/product-catalog.tar"
+
+      - name: Upload scanned image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: product-catalog-image
+          path: ${{ runner.temp }}/product-catalog.tar
+          retention-days: 1
+          if-no-files-found: error
+          overwrite: true
+  publish-image:
+    runs-on: ubuntu-latest
+    needs: docker-build-scan
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    timeout-minutes: 10
+
+    permissions:
+      packages: write
+
+    steps:
+      - name: Download scanned image
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: product-catalog-image
+          path: ${{ runner.temp }}
+
+      - name: Load Docker image
+        run: |
+          docker load -i "$RUNNER_TEMP/product-catalog.tar"
+
+      - name: Publish to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io \
+            -u "$GITHUB_ACTOR" --password-stdin
+
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/product-catalog:${GITHUB_SHA}"
+
+          docker tag product-catalog:ci "$IMAGE"
+          docker push "$IMAGE"
+          docker logout ghcr.io         
